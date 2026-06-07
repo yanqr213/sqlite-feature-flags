@@ -1,0 +1,44 @@
+{
+  "flags": [
+    {
+      "key": "new_checkout",
+      "environment": "prod",
+      "enabled": true,
+      "description": "Enable the new checkout flow",
+      "default_variant": "off",
+      "rollout_percentage": 25,
+      "salt": "checkout-v1",
+      "metadata": {
+        "owner": "payments-team"
+      },
+      "targets": [
+        {
+          "type": "organization",
+          "values": ["acme"],
+          "variant": "on",
+          "priority": 10,
+          "note": "pilot tenant"
+        },
+        {
+          "type": "user",
+          "values": ["alice", "bob"],
+          "variant": "on",
+          "priority": 20,
+          "note": "internal QA"
+        }
+      ]
+    },
+    {
+      "key": "ops_banner",
+      "environment": "staging",
+      "enabled": true,
+      "description": "Display the operations banner",
+      "default_variant": "on",
+      "rollout_percentage": 0,
+      "metadata": {
+        "owner": "platform-team"
+      },
+      "targets": []
+    }
+  ]
+}

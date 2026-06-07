@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlite-feature-flags"
+version = "0.1.0"
+description = "SQLite-backed feature flags for local and monolith Python applications."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+keywords = ["feature-flags", "sqlite", "backend", "cli", "fastapi", "django"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yanqr213/sqlite-feature-flags"
+Repository = "https://github.com/yanqr213/sqlite-feature-flags"
+Issues = "https://github.com/yanqr213/sqlite-feature-flags/issues"
+
+[project.scripts]
+sqlite-feature-flags = "sqlite_feature_flags.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
